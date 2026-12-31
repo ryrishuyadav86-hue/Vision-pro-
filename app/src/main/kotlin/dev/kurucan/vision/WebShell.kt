@@ -83,13 +83,13 @@ class WebShell(private val context: Context) {
                 web.settings.mediaPlaybackRequiresUserGesture = false
                 web.webViewClient = WebViewClient()
                 web.webChromeClient = object : WebChromeClient() {
-                    fun onShowCustomView(view: View, callback: CustomViewCallback) {
+                    override fun onShowCustomView(view: View, callback: CustomViewCallback) {
                         page.full = view
                         page.fullDone = callback
                         page.root?.addView(view)
                     }
 
-                    fun onHideCustomView() {
+                    override fun onHideCustomView() {
                         page.full?.let { page.root?.removeView(it) }
                         page.full = null
                         page.fullDone = null
